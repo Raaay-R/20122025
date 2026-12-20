@@ -1,685 +1,195 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>happy 1st anniv, sayang</title>
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-      background: #fdf6f0;
-      color: #4a3b38;
-      min-height: 100vh;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      overflow-x: hidden;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 390px;
-      text-align: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* Tombol Backsound Mengambang */
-    .bgm-toggle {
-      position: fixed;
-      right: 16px;
-      bottom: 16px;
-      z-index: 60;
-      border: none;
-      border-radius: 999px;
-      padding: 9px 14px;
-      background: rgba(74, 59, 56, 0.9);
-      color: #ffffff;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 8px 20px rgba(74, 59, 56, 0.22);
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .bgm-toggle:active {
-      transform: scale(0.96);
-    }
-
-    /* Halaman Utama / Pembuka */
-    .welcome-card {
-      background: #ffffff;
-      padding: 48px 26px;
-      border-radius: 20px;
-      box-shadow: 0 14px 36px rgba(74, 59, 56, 0.12);
-      transition: opacity 0.35s ease, transform 0.35s ease;
-    }
-
-    .welcome-card.fade-out {
-      opacity: 0;
-      transform: scale(0.95);
-    }
-
-    .welcome-card h1 {
-      font-size: 28px;
-      letter-spacing: 2px;
-      color: #3f2f2c;
-      margin-bottom: 24px;
-      font-weight: 800;
-    }
-
-    .btn-start {
-      display: inline-block;
-      padding: 14px 32px;
-      border: none;
-      border-radius: 999px;
-      background: #e9cfc4;
-      color: #4a3b38;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      box-shadow: 0 6px 16px rgba(233, 207, 196, 0.55);
-      transition: transform 0.18s ease, background 0.2s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .btn-start:active {
-      background: #dfbcae;
-      transform: scale(0.96);
-    }
-
-    /* Bagian Galeri Foto & Video */
-    .progress {
-      font-size: 13px;
-      color: #9e847e;
-      margin-bottom: 12px;
-      letter-spacing: 1px;
-    }
-
-    .polaroid {
-      background: #ffffff;
-      padding: 14px 14px 20px;
-      border-radius: 16px;
-      box-shadow: 0 12px 30px rgba(74, 59, 56, 0.12);
-      cursor: pointer;
-      transition: transform 0.25s ease, opacity 0.25s ease;
-      user-select: none;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .polaroid.fade {
-      opacity: 0;
-      transform: scale(0.96);
-    }
-
-    .media-box {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      background: #f5ebe4;
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-    }
-
-    .media-box img,
-    .media-box video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .fallback {
-      padding: 20px;
-      font-size: 13px;
-      color: #8c6d67;
-      line-height: 1.5;
-    }
-
-    .caption {
-      margin-top: 14px;
-      font-size: 15px;
-      font-style: italic;
-      color: #4a3b38;
-      line-height: 1.4;
-    }
-
-    .date {
-      margin-top: 6px;
-      font-size: 12px;
-      color: #a38882;
-    }
-
-    .hint {
-      margin-top: 14px;
-      font-size: 13px;
-      color: #a38882;
-    }
-
-    /* Bagian Surat Penutup */
-    .letter-card {
-      background: #ffffff;
-      padding: 28px 22px;
-      border-radius: 18px;
-      box-shadow: 0 14px 36px rgba(74, 59, 56, 0.14);
-      text-align: left;
-      position: relative;
-      z-index: 3;
-    }
-
-    .letter-card .icon {
-      font-size: 28px;
-      text-align: center;
-      margin-bottom: 10px;
-    }
-
-    .letter-card h1 {
-      font-size: 22px;
-      text-align: center;
-      color: #3f2f2c;
-      margin-bottom: 4px;
-    }
-
-    .letter-card .subtitle {
-      text-align: center;
-      font-size: 13px;
-      color: #a38882;
-      margin-bottom: 18px;
-    }
-
-    .letter-card p {
-      font-size: 14.5px;
-      line-height: 1.7;
-      color: #4f3e3a;
-      margin-bottom: 14px;
-    }
-
-    .btn-primary,
-    .btn-secondary {
-      display: block;
-      width: 100%;
-      margin-top: 12px;
-      padding: 12px;
-      border: none;
-      border-radius: 12px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s ease, transform 0.15s ease;
-    }
-
-    .btn-primary {
-      background: #4a3b38;
-      color: #ffffff;
-    }
-
-    .btn-primary:active {
-      background: #362a28;
-      transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      background: #e9cfc4;
-      color: #4a3b38;
-    }
-
-    .btn-secondary:active {
-      background: #dfbcae;
-      transform: scale(0.98);
-    }
-
-    /* Halaman Baru: Galeri Bersama */
-    .album-card {
-      background: #ffffff;
-      padding: 22px 16px;
-      border-radius: 18px;
-      box-shadow: 0 14px 36px rgba(74, 59, 56, 0.14);
-      text-align: left;
-    }
-
-    .album-header {
-      text-align: center;
-      margin-bottom: 16px;
-    }
-
-    .album-header h2 {
-      font-size: 20px;
-      color: #3f2f2c;
-      margin-bottom: 4px;
-    }
-
-    .album-header p {
-      font-size: 12.5px;
-      color: #9e847e;
-    }
-
-    .album-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-    }
-
-    .album-item {
-      background: #fdf6f0;
-      border-radius: 12px;
-      padding: 8px;
-      box-shadow: 0 4px 12px rgba(74, 59, 56, 0.06);
-      cursor: pointer;
-      transition: transform 0.15s ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .album-item:active {
-      transform: scale(0.97);
-    }
-
-    .album-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #f5ebe4;
-      position: relative;
-    }
-
-    .album-thumb img,
-    .album-thumb video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .album-badge {
-      position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(63, 47, 44, 0.78);
-      color: #ffffff;
-      font-size: 10px;
-      padding: 2px 6px;
-      border-radius: 999px;
-    }
-
-    .album-date {
-      font-size: 11px;
-      color: #7c645f;
-      margin-top: 7px;
-      text-align: center;
-      font-weight: 500;
-    }
-
-    /* Modal Preview Media */
-    .lightbox {
-      position: fixed;
-      inset: 0;
-      background: rgba(34, 25, 23, 0.86);
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-      z-index: 99;
-    }
-
-    .lightbox-box {
-      width: 100%;
-      max-width: 390px;
-      background: #ffffff;
-      border-radius: 16px;
-      padding: 14px;
-      text-align: center;
-    }
-
-    .lightbox-media {
-      width: 100%;
-      aspect-ratio: 4 / 5;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #f5ebe4;
-    }
-
-    .lightbox-media img,
-    .lightbox-media video {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .lightbox-date {
-      margin-top: 10px;
-      font-size: 13px;
-      color: #7c645f;
-      font-weight: 500;
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>happy 1st anniv, sayang</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#fdf6f0;color:#4a3b38;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px;overflow-x:hidden}
+.hidden{display:none!important}
+.container{width:100%;max-width:390px;text-align:center;position:relative;z-index:2}
+.bgm-toggle{position:fixed;right:16px;bottom:16px;z-index:60;border:none;border-radius:999px;padding:9px 14px;background:rgba(74,59,56,.9);color:#fff;font-size:12px;font-weight:600;cursor:pointer;box-shadow:0 8px 20px rgba(74,59,56,.22);-webkit-tap-highlight-color:transparent}
+.bgm-toggle:active{transform:scale(.96)}
+.welcome-card{background:#fff;padding:48px 26px;border-radius:20px;box-shadow:0 14px 36px rgba(74,59,56,.12);transition:opacity .25s ease,transform .25s ease}
+.welcome-card.fade-out{opacity:0;transform:scale(.96)}
+.welcome-card h1{font-size:28px;letter-spacing:2px;color:#3f2f2c;margin-bottom:24px;font-weight:800}
+.btn-start{display:inline-block;padding:14px 32px;border:none;border-radius:999px;background:#e9cfc4;color:#4a3b38;font-size:15px;font-weight:600;cursor:pointer;box-shadow:0 6px 16px rgba(233,207,196,.55);transition:transform .15s ease,background .15s ease;-webkit-tap-highlight-color:transparent}
+.btn-start:active{background:#dfbcae;transform:scale(.96)}
+.progress{font-size:13px;color:#9e847e;margin-bottom:12px;letter-spacing:1px}
+.polaroid{background:#fff;padding:14px 14px 20px;border-radius:16px;box-shadow:0 12px 30px rgba(74,59,56,.12);cursor:pointer;transition:transform .16s ease,opacity .16s ease;will-change:transform,opacity;user-select:none;-webkit-tap-highlight-color:transparent}
+.polaroid.fade{opacity:0;transform:scale(.98)}
+.media-box{width:100%;aspect-ratio:4/5;background:#f5ebe4;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;position:relative}
+.media-box img,.media-box video{width:100%;height:100%;object-fit:cover;display:block}
+.fallback{padding:20px;font-size:13px;color:#8c6d67;line-height:1.5}
+.caption{margin-top:14px;font-size:15px;font-style:italic;color:#4a3b38;line-height:1.4}
+.date{margin-top:6px;font-size:12px;color:#a38882}
+.hint{margin-top:14px;font-size:13px;color:#a38882}
+.letter-card{background:#fff;padding:28px 22px;border-radius:18px;box-shadow:0 14px 36px rgba(74,59,56,.14);text-align:left;position:relative;z-index:3}
+.letter-card .icon{font-size:28px;text-align:center;margin-bottom:10px}
+.letter-card h1{font-size:22px;text-align:center;color:#3f2f2c;margin-bottom:4px}
+.letter-card .subtitle{text-align:center;font-size:13px;color:#a38882;margin-bottom:18px}
+.letter-card p{font-size:14.5px;line-height:1.7;color:#4f3e3a;margin-bottom:14px}
+.btn-primary,.btn-secondary{display:block;width:100%;margin-top:12px;padding:12px;border:none;border-radius:12px;font-size:14px;font-weight:600;cursor:pointer;transition:background .15s ease,transform .15s ease}
+.btn-primary{background:#4a3b38;color:#fff}
+.btn-primary:active{background:#362a28;transform:scale(.98)}
+.btn-secondary{background:#e9cfc4;color:#4a3b38}
+.btn-secondary:active{background:#dfbcae;transform:scale(.98)}
+.album-card{background:#fff;padding:22px 16px;border-radius:18px;box-shadow:0 14px 36px rgba(74,59,56,.14);text-align:left}
+.album-header{text-align:center;margin-bottom:16px}
+.album-header h2{font-size:20px;color:#3f2f2c;margin-bottom:4px}
+.album-header p{font-size:12.5px;color:#9e847e}
+.album-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.album-item{background:#fdf6f0;border-radius:12px;padding:8px;box-shadow:0 4px 12px rgba(74,59,56,.06);cursor:pointer;transition:transform .15s ease;-webkit-tap-highlight-color:transparent}
+.album-item:active{transform:scale(.97)}
+.album-thumb{width:100%;aspect-ratio:4/5;border-radius:8px;overflow:hidden;background:#f5ebe4;position:relative}
+.album-thumb img,.album-thumb video{width:100%;height:100%;object-fit:cover;display:block}
+.album-badge{position:absolute;top:6px;right:6px;background:rgba(63,47,44,.78);color:#fff;font-size:10px;padding:2px 6px;border-radius:999px}
+.album-date{font-size:11px;color:#7c645f;margin-top:7px;text-align:center;font-weight:500}
+.lightbox{position:fixed;inset:0;background:rgba(34,25,23,.86);display:flex;justify-content:center;align-items:center;padding:20px;z-index:99}
+.lightbox-box{width:100%;max-width:390px;background:#fff;border-radius:16px;padding:14px;text-align:center}
+.lightbox-media{width:100%;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:#f5ebe4}
+.lightbox-media img,.lightbox-media video{width:100%;height:100%;object-fit:cover;display:block}
+.lightbox-date{margin-top:10px;font-size:13px;color:#7c645f;font-weight:500}
+</style>
 </head>
 <body>
-  <audio id="bgm-audio" preload="auto" loop></audio>
-  <button type="button" id="btn-bgm" class="bgm-toggle hidden">suara: on</button>
-
-  <div class="container">
-    <!-- Halaman Utama / Pembuka -->
-    <div id="welcome-view" class="welcome-card">
-      <h1>HALO BUBUU</h1>
-      <button type="button" class="btn-start" id="btn-start">klik sini yah</button>
-    </div>
-
-    <!-- Bagian Galeri Foto & Video -->
-    <div id="gallery-view" class="hidden">
-      <div class="progress" id="progress-text">1 / 8</div>
-      <div class="polaroid" id="polaroid-card">
-        <div class="media-box" id="media-box">
-          <img id="photo-el" alt="Momen kita" />
-          <video id="video-el" class="hidden" autoplay loop muted playsinline></video>
-          <div id="fallback-el" class="fallback hidden"></div>
-        </div>
-        <div class="caption" id="caption-text"></div>
-        <div class="date" id="date-text"></div>
-      </div>
-      <div class="hint">tap foto untuk lanjut 🤍</div>
-    </div>
-
-    <!-- Bagian Surat Penutup -->
-    <div id="letter-view" class="letter-card hidden">
-      <div class="icon">💌</div>
-      <h1>happy 1st anniv, sayang</h1>
-      <div class="subtitle">365 hari bareng kamu</div>
-      <p>
-        yeaay sudaah setahuun niih, maaf yah kalaau biboo masiih suka ovt in bubuu teruus, masiih gampaang cemburuaan, tapii ituu caraa biboo nunjuukiin kalau akuu udaah secintaa ituu sama kamuu
-      </p>
-      <p>
-        darii semua hal yang berubaah, cumaan kehadiraanmu yang paling bikiin biboo bahagiaa. makasih udah bertahan sejauh ini, happy 1st anniv bociilku. makaaasiih sudaa jadi rumaah paliing nyamaan buat biboo.
-      </p>
-      <button type="button" class="btn-primary" id="btn-album">lihat semua foto bareng</button>
-      <button type="button" class="btn-secondary" id="btn-restart">ulang dari awal</button>
-    </div>
-
-    <!-- Halaman Baru: Galeri Bersama -->
-    <div id="album-view" class="album-card hidden">
-      <div class="album-header">
-        <h2>kenangan kita</h2>
-        <p>klik salah satu buat lihat lebih besar</p>
-      </div>
-      <div class="album-grid" id="album-grid"></div>
-      <button type="button" class="btn-primary" id="btn-back-letter">kembali ke surat</button>
-      <button type="button" class="btn-secondary" id="btn-album-restart">ulang dari awal</button>
-    </div>
-  </div>
-
-  <!-- Lightbox Preview -->
-  <div id="lightbox" class="lightbox hidden">
-    <div class="lightbox-box">
-      <div class="lightbox-media" id="lightbox-media"></div>
-      <div class="lightbox-date" id="lightbox-date"></div>
-      <button type="button" class="btn-secondary" id="btn-close-lightbox">tutup</button>
-    </div>
-  </div>
-
-  <script>
-    document.addEventListener('DOMContentLoaded', () => {
-      const BGM_SRC = 'Sempurna-Bubuu.mp3'; // ganti sesuai nama file vokalmu di folder yang sama
-      const NORMAL_VOLUME = 0.85;
-      const DUCKED_VOLUME = 0.25;
-
-      const items = [
-        { type: 'image', src: 'IMG-20260131-WA0060.jpg', caption: 'lucuu, tapi casingnya ilaang', date: '31 Januari 2026' },
-        { type: 'image', src: 'IMG_20260216_173107.jpg', caption: 'kangen, lucu banget🥺', date: '16 Februari 2026' },
-        { type: 'image', src: 'IMG-20260419-WA0013.jpg', caption: 'duo bagasi nih bosz😋', date: '19 April 2026' },
-        { type: 'image', src: 'IMG-20260501-WA0017.jpg', caption: 'foto favorit❤️', date: '1 Mei 2026' },
-        { type: 'image', src: 'IMG-20260630-WA0027.jpg', caption: 'menyala merah PDIP', date: '30 Juni 2026' },
-        { type: 'image', src: 'IMG_20260704_153627.png', caption: 'lucu princess 🤏🏼', date: '4 Juli 2026' },
-        { type: 'image', src: 'IMG-20260821-WA0011.jpg', caption: 'lucuu, pengen cubit teyuus', date: '21 Agustus 2026' },
-        { type: 'video', src: 'VID-20261217-WA0029.mp4', caption: 'satu video buat nutup tahun pertama kita', date: '17 Desember 2026' }
-      ];
-
-      const bgmAudio = document.getElementById('bgm-audio');
-      const btnBgm = document.getElementById('btn-bgm');
-      bgmAudio.src = BGM_SRC;
-      bgmAudio.volume = NORMAL_VOLUME;
-
-      let bgmMuted = false;
-      let bgmStarted = false;
-
-      function updateBgmLabel() {
-        btnBgm.textContent = bgmMuted ? 'suara: off' : 'suara: on';
-      }
-
-      function setBgmVolume(vol) {
-        if (!bgmMuted) {
-          bgmAudio.volume = vol;
-        }
-      }
-
-      function startBgm() {
-        bgmStarted = true;
-        btnBgm.classList.remove('hidden');
-        if (!bgmMuted) {
-          bgmAudio.play().catch(() => {
-            bgmMuted = true;
-            updateBgmLabel();
-          });
-        }
-      }
-
-      btnBgm.addEventListener('click', (e) => {
-        e.stopPropagation();
-        bgmMuted = !bgmMuted;
-        bgmAudio.muted = bgmMuted;
-        updateBgmLabel();
-        if (!bgmMuted) {
-          bgmAudio.play().catch(() => {});
-        }
-      });
-
-      const welcomeView = document.getElementById('welcome-view');
-      const btnStart = document.getElementById('btn-start');
-      const galleryView = document.getElementById('gallery-view');
-      const letterView = document.getElementById('letter-view');
-      const albumView = document.getElementById('album-view');
-      const albumGrid = document.getElementById('album-grid');
-
-      const polaroidCard = document.getElementById('polaroid-card');
-      const progressText = document.getElementById('progress-text');
-      const photoEl = document.getElementById('photo-el');
-      const videoEl = document.getElementById('video-el');
-      const fallbackEl = document.getElementById('fallback-el');
-      const captionText = document.getElementById('caption-text');
-      const dateText = document.getElementById('date-text');
-
-      const btnAlbum = document.getElementById('btn-album');
-      const btnRestart = document.getElementById('btn-restart');
-      const btnBackLetter = document.getElementById('btn-back-letter');
-      const btnAlbumRestart = document.getElementById('btn-album-restart');
-
-      const lightbox = document.getElementById('lightbox');
-      const lightboxMedia = document.getElementById('lightbox-media');
-      const lightboxDate = document.getElementById('lightbox-date');
-      const btnCloseLightbox = document.getElementById('btn-close-lightbox');
-
-      let currentIndex = 0;
-      let isTransitioning = false;
-
-      function showFallback(fileName) {
-        photoEl.classList.add('hidden');
-        videoEl.classList.add('hidden');
-        fallbackEl.classList.remove('hidden');
-        fallbackEl.innerHTML = `📷<br><br>file belum ditemukan<br><strong>${fileName}</strong><br>taruh di folder yang sama dengan index.html`;
-      }
-
-      photoEl.onerror = () => showFallback(items[currentIndex].src);
-      videoEl.onerror = () => showFallback(items[currentIndex].src);
-
-      function renderItem(index) {
-        const item = items[index];
-        progressText.textContent = `${index + 1} / ${items.length}`;
-        captionText.textContent = item.caption;
-        dateText.textContent = item.date;
-
-        fallbackEl.classList.add('hidden');
-
-        if (item.type === 'video') {
-          setBgmVolume(DUCKED_VOLUME);
-          photoEl.classList.add('hidden');
-          videoEl.classList.remove('hidden');
-          videoEl.src = item.src;
-          videoEl.currentTime = 0;
-          videoEl.play().catch(() => {});
-        } else {
-          setBgmVolume(NORMAL_VOLUME);
-          videoEl.pause();
-          videoEl.classList.add('hidden');
-          photoEl.classList.remove('hidden');
-          photoEl.src = item.src;
-        }
-      }
-
-      function buildAlbumGrid() {
-        albumGrid.innerHTML = '';
-        items.forEach((item) => {
-          const card = document.createElement('div');
-          card.className = 'album-item';
-
-          const thumb = document.createElement('div');
-          thumb.className = 'album-thumb';
-
-          if (item.type === 'video') {
-            const vid = document.createElement('video');
-            vid.src = item.src;
-            vid.muted = true;
-            vid.playsInline = true;
-            vid.preload = 'metadata';
-            thumb.appendChild(vid);
-
-            const badge = document.createElement('span');
-            badge.className = 'album-badge';
-            badge.textContent = 'video';
-            thumb.appendChild(badge);
-          } else {
-            const img = document.createElement('img');
-            img.src = item.src;
-            img.alt = item.date;
-            img.loading = 'lazy';
-            thumb.appendChild(img);
-          }
-
-          const dt = document.createElement('div');
-          dt.className = 'album-date';
-          dt.textContent = item.date;
-
-          card.appendChild(thumb);
-          card.appendChild(dt);
-
-          card.addEventListener('click', () => openLightbox(item));
-          albumGrid.appendChild(card);
-        });
-      }
-
-      function openLightbox(item) {
-        lightboxMedia.innerHTML = '';
-        if (item.type === 'video') {
-          setBgmVolume(DUCKED_VOLUME);
-          const vid = document.createElement('video');
-          vid.src = item.src;
-          vid.controls = true;
-          vid.autoplay = true;
-          vid.loop = true;
-          vid.playsInline = true;
-          lightboxMedia.appendChild(vid);
-        } else {
-          const img = document.createElement('img');
-          img.src = item.src;
-          img.alt = item.date;
-          lightboxMedia.appendChild(img);
-        }
-        lightboxDate.textContent = item.date;
-        lightbox.classList.remove('hidden');
-      }
-
-      function closeLightbox() {
-        const vid = lightboxMedia.querySelector('video');
-        if (vid) vid.pause();
-        lightbox.classList.add('hidden');
-        setBgmVolume(currentIndex === items.length - 1 ? DUCKED_VOLUME : NORMAL_VOLUME);
-      }
-
-      btnCloseLightbox.addEventListener('click', closeLightbox);
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) closeLightbox();
-      });
-
-      btnStart.addEventListener('click', () => {
-        startBgm();
-        welcomeView.classList.add('fade-out');
-        setTimeout(() => {
-          welcomeView.classList.add('hidden');
-          welcomeView.classList.remove('fade-out');
-          galleryView.classList.remove('hidden');
-          renderItem(0);
-        }, 300);
-      });
-
-      polaroidCard.addEventListener('click', () => {
-        if (isTransitioning) return;
-        isTransitioning = true;
-        polaroidCard.classList.add('fade');
-
-        setTimeout(() => {
-          currentIndex++;
-          if (currentIndex < items.length) {
-            renderItem(currentIndex);
-          } else {
-            videoEl.pause();
-            setBgmVolume(NORMAL_VOLUME);
-            galleryView.classList.add('hidden');
-            letterView.classList.remove('hidden');
-          }
-          polaroidCard.classList.remove('fade');
-          isTransitioning = false;
-        }, 250);
-      });
-
-      btnAlbum.addEventListener('click', () => {
-        buildAlbumGrid();
-        letterView.classList.add('hidden');
-        albumView.classList.remove('hidden');
-      });
-
-      btnBackLetter.addEventListener('click', () => {
-        albumView.classList.add('hidden');
-        letterView.classList.remove('hidden');
-      });
-
-      function restartAll() {
-        closeLightbox();
-        currentIndex = 0;
-        isTransitioning = false;
-        videoEl.pause();
-        videoEl.currentTime = 0;
-        setBgmVolume(NORMAL_VOLUME);
-        letterView.classList.add('hidden');
-        albumView.classList.add('hidden');
-        galleryView.classList.add('hidden');
-        welcomeView.classList.remove('hidden');
-      }
-
-      btnRestart.addEventListener('click', restartAll);
-      btnAlbumRestart.addEventListener('click', restartAll);
-    });
-  </script>
+<audio id="bgm-audio" preload="auto" loop></audio>
+<button type="button" id="btn-bgm" class="bgm-toggle hidden">suara: on</button>
+<div class="container">
+<div id="welcome-view" class="welcome-card">
+<h1>HALO BUBUU</h1>
+<button type="button" class="btn-start" id="btn-start">klik sini yah</button>
+</div>
+<div id="gallery-view" class="hidden">
+<div class="progress" id="progress-text">1 / 8</div>
+<div class="polaroid" id="polaroid-card">
+<div class="media-box" id="media-box">
+<img id="photo-el" alt="Momen kita" decoding="sync"/>
+<video id="video-el" class="hidden" autoplay loop muted playsinline preload="metadata"></video>
+<div id="fallback-el" class="fallback hidden"></div>
+</div>
+<div class="caption" id="caption-text"></div>
+<div class="date" id="date-text"></div>
+</div>
+<div class="hint">tap foto untuk lanjut 🤍</div>
+</div>
+<div id="letter-view" class="letter-card hidden">
+<div class="icon">💌</div>
+<h1>happy 1st anniv, sayang</h1>
+<div class="subtitle">365 hari bareng kamu</div>
+<p>yeaay sudaah setahuun niih, maaf yah kalaau biboo masiih suka ovt in bubuu teruus, masiih gampaang cemburuaan, tapii ituu caraa biboo nunjuukiin kalau akuu udaah secintaa ituu sama kamuu</p>
+<p>darii semua hal yang berubaah, cumaan kehadiraanmu yang paling bikiin biboo bahagiaa. makasih udah bertahan sejauh ini, happy 1st anniv bociilku. makaaasiih sudaa jadi rumaah paliing nyamaan buat biboo.</p>
+<button type="button" class="btn-primary" id="btn-album">lihat semua foto bareng</button>
+<button type="button" class="btn-secondary" id="btn-restart">ulang dari awal</button>
+</div>
+<div id="album-view" class="album-card hidden">
+<div class="album-header">
+<h2>kenangan kita</h2>
+<p>klik salah satu buat lihat lebih besar</p>
+</div>
+<div class="album-grid" id="album-grid"></div>
+<button type="button" class="btn-primary" id="btn-back-letter">kembali ke surat</button>
+<button type="button" class="btn-secondary" id="btn-album-restart">ulang dari awal</button>
+</div>
+</div>
+<div id="lightbox" class="lightbox hidden">
+<div class="lightbox-box">
+<div class="lightbox-media" id="lightbox-media"></div>
+<div class="lightbox-date" id="lightbox-date"></div>
+<button type="button" class="btn-secondary" id="btn-close-lightbox">tutup</button>
+</div>
+</div>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+const BGM_SRC='Sempurna-Bubuu.mp3';
+const NORMAL_VOLUME=.85;
+const DUCKED_VOLUME=.25;
+const items=[
+{type:'image',src:'IMG-20260131-WA0060.jpg',caption:'lucuu, tapi casingnya ilaang',date:'31 Januari 2026'},
+{type:'image',src:'IMG_20260216_173107.jpg',caption:'kangen, lucu banget🥺',date:'16 Februari 2026'},
+{type:'image',src:'IMG-20260419-WA0013.jpg',caption:'duo bagasi nih bosz😋',date:'19 April 2026'},
+{type:'image',src:'IMG-20260501-WA0017.jpg',caption:'foto favorit❤️',date:'1 Mei 2026'},
+{type:'image',src:'IMG-20260630-WA0027.jpg',caption:'menyala merah PDIP',date:'30 Juni 2026'},
+{type:'image',src:'IMG_20260704_153627.png',caption:'lucu princess 🤏🏼',date:'4 Juli 2026'},
+{type:'image',src:'IMG-20260821-WA0011.jpg',caption:'lucuu, pengen cubit teyuus',date:'21 Agustus 2026'},
+{type:'video',src:'VID-20261217-WA0029.mp4',caption:'satu video buat nutup tahun pertama kita',date:'17 Desember 2026'}
+];
+const extraMemories=[
+{type:'image',src:'IMG-20260208-WA0048.jpg',date:'8 Februari 2026'},
+{type:'image',src:'IMG_20260217_110239.jpg',date:'17 Februari 2026'},
+{type:'image',src:'IMG_20260227_215356_241.jpg',date:'27 Februari 2026'},
+{type:'image',src:'IMG-20260301-WA0006.jpg',date:'1 Maret 2026'},
+{type:'image',src:'IMG-20260305-WA0016.jpg',date:'5 Maret 2026'},
+{type:'image',src:'IMG-20260419-WA0014.jpg',date:'19 April 2026'},
+{type:'image',src:'IMG-20260425-WA0021.jpg',date:'25 April 2026'},
+{type:'image',src:'IMG-20260501-WA0014.jpg',date:'1 Mei 2026'},
+{type:'image',src:'IMG-20260606-WA0028.jpg',date:'6 Juni 2026'},
+{type:'image',src:'IMG-20260614-WA0021.jpg',date:'14 Juni 2026'},
+{type:'image',src:'IMG-20260620-WA0019.jpeg',date:'20 Juni 2026'},
+{type:'image',src:'IMG-20260625-WA0016.jpg',date:'25 Juni 2026'},
+{type:'image',src:'IMG-20260626-WA0010.jpg',date:'26 Juni 2026'},
+{type:'image',src:'IMG-20260630-WA0041.jpg',date:'30 Juni 2026'},
+{type:'image',src:'IMG-20260814-WA0028.jpg',date:'14 Agustus 2026'},
+{type:'image',src:'IMG-20260817-WA0032.jpg',date:'17 Agustus 2026'},
+{type:'image',src:'IMG-20260821-WA0009.jpg',date:'21 Agustus 2026'},
+{type:'image',src:'IMG-20261018-WA0039.jpg',date:'18 Oktober 2026'},
+{type:'image',src:'IMG-20261217-WA0021.jpg',date:'17 Desember 2026'}
+];
+const albumItems=[...items,...extraMemories];
+const bgmAudio=document.getElementById('bgm-audio');
+const btnBgm=document.getElementById('btn-bgm');
+bgmAudio.src=BGM_SRC;
+bgmAudio.volume=NORMAL_VOLUME;
+let bgmMuted=false;
+let albumBuilt=false;
+function updateBgmLabel(){btnBgm.textContent=bgmMuted?'suara: off':'suara: on'}
+function setBgmVolume(vol){if(!bgmMuted){bgmAudio.volume=vol}}
+function startBgm(){btnBgm.classList.remove('hidden');if(!bgmMuted){bgmAudio.play().catch(()=>{bgmMuted=true;updateBgmLabel()})}}
+btnBgm.addEventListener('click',e=>{e.stopPropagation();bgmMuted=!bgmMuted;bgmAudio.muted=bgmMuted;updateBgmLabel();if(!bgmMuted){bgmAudio.play().catch(()=>{})}});
+const preloadedImages=new Map();
+function preloadSlideImages(){items.forEach(item=>{if(item.type!=='image'||preloadedImages.has(item.src))return;const img=new Image();img.decoding='async';img.src=item.src;if(img.decode){img.decode().catch(()=>{})}preloadedImages.set(item.src,img)})}
+function preloadExtraImages(){const run=()=>{extraMemories.forEach(item=>{if(item.type!=='image')return;const img=new Image();img.decoding='async';img.src=item.src})};if('requestIdleCallback'in window){requestIdleCallback(run,{timeout:1500})}else{setTimeout(run,800)}}
+const welcomeView=document.getElementById('welcome-view');
+const btnStart=document.getElementById('btn-start');
+const galleryView=document.getElementById('gallery-view');
+const letterView=document.getElementById('letter-view');
+const albumView=document.getElementById('album-view');
+const albumGrid=document.getElementById('album-grid');
+const polaroidCard=document.getElementById('polaroid-card');
+const progressText=document.getElementById('progress-text');
+const photoEl=document.getElementById('photo-el');
+const videoEl=document.getElementById('video-el');
+const fallbackEl=document.getElementById('fallback-el');
+const captionText=document.getElementById('caption-text');
+const dateText=document.getElementById('date-text');
+const btnAlbum=document.getElementById('btn-album');
+const btnRestart=document.getElementById('btn-restart');
+const btnBackLetter=document.getElementById('btn-back-letter');
+const btnAlbumRestart=document.getElementById('btn-album-restart');
+const lightbox=document.getElementById('lightbox');
+const lightboxMedia=document.getElementById('lightbox-media');
+const lightboxDate=document.getElementById('lightbox-date');
+const btnCloseLightbox=document.getElementById('btn-close-lightbox');
+let currentIndex=0;
+let isTransitioning=false;
+function showFallback(fileName){photoEl.classList.add('hidden');videoEl.classList.add('hidden');fallbackEl.classList.remove('hidden');fallbackEl.innerHTML=`📷<br><br>file belum ditemukan<br><strong>${fileName}</strong><br>taruh di folder yang sama dengan index.html`}
+photoEl.onerror=()=>showFallback(items[currentIndex].src);
+videoEl.onerror=()=>showFallback(items[currentIndex].src);
+function renderItem(index){const item=items[index];progressText.textContent=`${index+1} / ${items.length}`;captionText.textContent=item.caption;dateText.textContent=item.date;fallbackEl.classList.add('hidden');if(item.type==='video'){setBgmVolume(DUCKED_VOLUME);photoEl.classList.add('hidden');videoEl.classList.remove('hidden');if(videoEl.getAttribute('src')!==item.src){videoEl.src=item.src}videoEl.currentTime=0;videoEl.play().catch(()=>{})}else{setBgmVolume(NORMAL_VOLUME);videoEl.pause();videoEl.classList.add('hidden');photoEl.classList.remove('hidden');if(photoEl.src!==new URL(item.src,location.href).href){photoEl.src=item.src}}}
+function buildAlbumGrid(){if(albumBuilt)return;albumGrid.innerHTML='';albumItems.forEach(item=>{const card=document.createElement('div');card.className='album-item';const thumb=document.createElement('div');thumb.className='album-thumb';if(item.type==='video'){const vid=document.createElement('video');vid.src=item.src;vid.muted=true;vid.playsInline=true;vid.preload='metadata';thumb.appendChild(vid);const badge=document.createElement('span');badge.className='album-badge';badge.textContent='video';thumb.appendChild(badge)}else{const img=document.createElement('img');img.src=item.src;img.alt=item.date;img.loading='lazy';img.decoding='async';thumb.appendChild(img)}const dt=document.createElement('div');dt.className='album-date';dt.textContent=item.date;card.appendChild(thumb);card.appendChild(dt);card.addEventListener('click',()=>openLightbox(item));albumGrid.appendChild(card)});albumBuilt=true}
+function openLightbox(item){lightboxMedia.innerHTML='';if(item.type==='video'){setBgmVolume(DUCKED_VOLUME);const vid=document.createElement('video');vid.src=item.src;vid.controls=true;vid.autoplay=true;vid.loop=true;vid.playsInline=true;lightboxMedia.appendChild(vid)}else{const img=document.createElement('img');img.src=item.src;img.alt=item.date;lightboxMedia.appendChild(img)}lightboxDate.textContent=item.date;lightbox.classList.remove('hidden')}
+function closeLightbox(){const vid=lightboxMedia.querySelector('video');if(vid)vid.pause();lightbox.classList.add('hidden');setBgmVolume(currentIndex===items.length-1?DUCKED_VOLUME:NORMAL_VOLUME)}
+btnCloseLightbox.addEventListener('click',closeLightbox);
+lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox()});
+btnStart.addEventListener('click',()=>{startBgm();preloadSlideImages();preloadExtraImages();welcomeView.classList.add('fade-out');setTimeout(()=>{welcomeView.classList.add('hidden');welcomeView.classList.remove('fade-out');galleryView.classList.remove('hidden');renderItem(0)},200)});
+polaroidCard.addEventListener('click',()=>{if(isTransitioning)return;isTransitioning=true;polaroidCard.classList.add('fade');setTimeout(()=>{currentIndex++;if(currentIndex<items.length){renderItem(currentIndex)}else{videoEl.pause();setBgmVolume(NORMAL_VOLUME);galleryView.classList.add('hidden');letterView.classList.remove('hidden')}polaroidCard.classList.remove('fade');isTransitioning=false},160)});
+btnAlbum.addEventListener('click',()=>{buildAlbumGrid();letterView.classList.add('hidden');albumView.classList.remove('hidden')});
+btnBackLetter.addEventListener('click',()=>{albumView.classList.add('hidden');letterView.classList.remove('hidden')});
+function restartAll(){closeLightbox();currentIndex=0;isTransitioning=false;videoEl.pause();videoEl.currentTime=0;setBgmVolume(NORMAL_VOLUME);letterView.classList.add('hidden');albumView.classList.add('hidden');galleryView.classList.add('hidden');welcomeView.classList.remove('hidden')}
+btnRestart.addEventListener('click',restartAll);
+btnAlbumRestart.addEventListener('click',restartAll);
+});
+</script>
 </body>
 </html>
